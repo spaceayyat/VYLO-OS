@@ -15,7 +15,7 @@ tests and workflows, the image description and the files copied into the system
 | --- | --- |
 | **Cosmos wallpapers** (`assets/wallpapers`, and the enlarged copies built from them) | **The authors and licences are not known.** They were supplied by the project owner. They are not under the MIT licence and must not be redistributed in a public release until each one is confirmed or replaced. See [assets/wallpapers/README.md](assets/wallpapers/README.md). |
 | **Fonts** | Space Grotesk is wanted for the desktop but its font file has not been added; the desktop uses system fonts until it is. JetBrains Mono comes from Fedora and keeps its own licence (SIL OFL). |
-| **Trademarks** | "Fedora" and the Fedora logo belong to Red Hat, Inc.; "Steam" to Valve; "Spotify" to Spotify AB; "Discord", "Telegram", "Signal" and other names to their owners. They appear only to name the software. VYLO OS is not affiliated with or endorsed by any of them. Fedora has rules for remixes; VYLO OS has its own name and logo and does not use the Fedora logo. |
+| **Trademarks** | "Fedora" and the Fedora logo belong to Red Hat, Inc.; "Steam" to Valve; "Spotify" to Spotify AB; "Discord", "Telegram", "Signal" and other names to their owners. They appear only to name the software. VYLO OS is not affiliated with or endorsed by any of them. Fedora has rules for remixes; VYLO OS has its own name and logo; the Fedora remix rules have not been reviewed in full, and Fedora packages that come with the base system keep their own branding, so review them before a public release. |
 
 ## Software inside the ISOs
 

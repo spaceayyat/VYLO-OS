@@ -23,6 +23,7 @@ VYLO edition with its own Qt 6 / QML desktop, on the `vylo` branch.
 - vylo-terminal: a kitty terminal that follows the desktop theme and accent colour (foot stays as a fallback). "Get apps" (first-start window, or type "get apps" in search) installs a ticked list of Fedora apps in one go.
 - Click the notch for volume, brightness, night light, keep awake, quiet mode, search and power buttons (restart, shut down and log out ask twice).
 - A notch at the top of the screen shows the time and opens search (switch it off in Settings); the clock colour is yours to choose; the widget column folds away to a small tab.
+- Descriptions rewritten (README, image, package and theme metadata). New NOTICE.md says what the MIT licence covers (not the wallpapers, trademarks or third-party and installed software) and a docs index. A test checks the licence is named the same everywhere.
 - App ecosystem: "Get apps" with 33 apps from Fedora and Flathub, including Steam,
   Lutris, Heroic, Bottles, ProtonUp-Qt, GameMode, MangoHud, Spotify, VLC, Discord,
   Telegram, Signal, Obsidian, Bitwarden and Visual Studio Code. `vylo-apps` installs only
