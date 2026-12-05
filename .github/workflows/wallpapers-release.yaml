@@ -1,0 +1,47 @@
+name: Release wallpapers
+
+# Publishes the five cosmos wallpapers (2560x1440) as a GitHub release.
+# Runs when this file changes on the vylo branch, or by hand. If the release
+# already exists nothing happens; bump the tag below to publish a new one.
+on:
+  push:
+    branches: [vylo]
+    paths: [.github/workflows/wallpapers-release.yaml]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  TAG: wallpapers-1
+
+jobs:
+  release:
+    name: Publish the wallpapers
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the pictures are there and are 2560x1440
+        run: |
+          dir=image/config/rootfs/usr/share/wallpapers/vylo
+          for accent in indigo lilac cyan rose amber; do
+            file "${dir}/cosmos-${accent}.jpg" | tee /dev/stderr | grep -q '2560x1440'
+          done
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "${TAG}" >/dev/null 2>&1; then echo "${TAG} already exists"; exit 0; fi
+          dir=image/config/rootfs/usr/share/wallpapers/vylo
+          mkdir -p out
+          cp "${dir}"/cosmos-*.jpg out/
+          (cd out && zip -q VYLO-cosmos-wallpapers.zip cosmos-*.jpg && sha256sum cosmos-*.jpg VYLO-cosmos-wallpapers.zip > SHA256SUMS)
+          cat >notes.md <<'NOTES'
+          Five space wallpapers for the VYLO OS accent colours (indigo, lilac, cyan, rose, amber), each 2560x1440.
+
+          They were cropped to 16:9 and enlarged from originals about 735 pixels wide with the Real-ESRGAN model, so fine detail is reconstructed, not captured.
+
+          **Licence: not recorded.** The original authors and licences of these pictures are not known, so they are not covered by the MIT licence of the VYLO OS source code. See NOTICE.md in the repository.
+          NOTES
+          gh release create "${TAG}" out/*.jpg out/VYLO-cosmos-wallpapers.zip out/SHA256SUMS \
+            --target "${GITHUB_SHA}" --title "VYLO OS cosmos wallpapers" --notes-file notes.md
