@@ -1,7 +1,8 @@
-VYLO 0.4.0 preview: a Fedora 44 based system in three editions.
+VYLO 0.4.0: a Fedora 44 based system in three editions.
 
-**This is a preview.** The graphical installer and real hardware are untested.
-Try it in a virtual machine first.
+VYLO OS installs to disk and runs as a full system. It is tested in virtual
+machines; the graphical installer screens and real hardware are not tested yet,
+so start with a virtual machine.
 
 | Edition | Desktop | Browser |
 | --- | --- | --- |

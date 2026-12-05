@@ -17,8 +17,10 @@ want, Steam and Spotify among them, and install them all at once.
 Everything is in this repository, so you can read it, change it, and build your
 own ISO.
 
-**It is early.** It runs in virtual machines. It has not been tried on real
-hardware, so don't put it on a computer you rely on yet.
+VYLO OS is a complete system: it installs to your disk, creates your account,
+locks, updates and installs apps like any other Linux. Every release is built
+and installed in virtual machines by automated runs. It has not been tried on
+real hardware yet, so start with a virtual machine and an empty disk.
 
 ![The VYLO desktop](docs/screenshots/vylo-desktop.png)
 
@@ -76,7 +78,7 @@ and CI checks that every Fedora package and Flathub id in it exists. See
 
 ## First start
 
-The live image opens a welcome window offering **Install VYLO** or **Try it
+The install media opens a welcome window offering **Install VYLO** or **Try it
 first**. An installed system asks once for a theme and colour, offers PIP, and
 has a **Choose apps** button for the app picker.
 
@@ -88,7 +90,7 @@ a black screen, draws everything in software. To force that anywhere, add
 
 The installer carries the VYLO name, mark and colours.
 
-1. Start the live image and choose **Install VYLO** in the welcome window.
+1. Start the ISO and choose **Install VYLO** in the welcome window.
 2. Follow the installer: language, disk (with optional encryption) and your
    user account.
 3. Restart, remove the installation media and sign in.
@@ -114,7 +116,7 @@ Each accent colour has its own space wallpaper. See
   passwords, or add a person
 - **Settings → System:** Wi-Fi, network, sound, Bluetooth, displays, printers,
   software, disks, firewall and system monitor
-- An installed system locks after 10 minutes without input (changeable). The live image has
+- An installed system locks after 10 minutes without input (changeable). The install media has
   no password, so it does not lock
 - Included apps: LibreOffice Writer, Calc and Impress, video and music players,
   camera and clocks

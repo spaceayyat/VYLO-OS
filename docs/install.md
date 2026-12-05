@@ -1,8 +1,8 @@
 # Install guide
 
-> **Preview.** Automated tests install VYLO in a virtual machine using a
-> text-mode script. **The graphical installer screens have not been tested.**
-> Try it in a virtual machine first, with an empty virtual disk.
+> Automated runs install VYLO in a virtual machine using a text-mode script.
+> **The graphical installer screens have not been tested.** Start with a virtual
+> machine and an empty virtual disk.
 
 ## Get and verify the ISO
 

@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.4.0 (preview, unreleased)
+## 0.4.0 (unreleased)
 
 VYLO edition with its own Qt 6 / QML desktop, on the `vylo` branch.
 
