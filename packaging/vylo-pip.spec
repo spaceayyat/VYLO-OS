@@ -3,7 +3,7 @@
 Name:           vylo-pip
 Version:        0.4.0
 Release:        1%{?dist}
-Summary:        PIP, the optional VYLO desktop helper
+Summary:        PIP, the optional helper for the VYLO OS desktop
 License:        MIT
 URL:            https://github.com/spaceayyat/VYLO-OS
 Source0:        vylo-%{version}.tar.gz
@@ -16,9 +16,10 @@ Requires:       xdg-utils
 Requires:       grim
 
 %description
-A small helper for the VYLO desktop. It opens applications and links, downloads
-files after asking, sets reminders and changes desktop settings. It is switched
-off until you turn it on, and removing this package removes it completely.
+PIP is a small, optional helper for the VYLO OS desktop. It opens applications
+and links, downloads files after asking, sets reminders and changes desktop
+settings. It is switched off until you turn it on, runs no process while off,
+and removing this package removes it completely.
 
 %prep
 %autosetup -n vylo-%{version}

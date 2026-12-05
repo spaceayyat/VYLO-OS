@@ -9,7 +9,7 @@ pass=0; failed=0
 ok()   { printf '  PASS  %s\n' "$1"; pass=$((pass + 1)); }
 bad()  { printf '  FAIL  %s\n' "$1"; failed=$((failed + 1)); }
 
-for f in README.md LICENSE .gitignore \
+for f in README.md LICENSE NOTICE.md docs/index.md .gitignore \
          docs/install.md docs/customization.md docs/troubleshooting.md docs/security.md CHANGELOG.md \
          image/Containerfile \
          scripts/lib.sh scripts/check-env.sh scripts/pin-base-digest.sh scripts/build-image.sh scripts/smoke-test.sh; do
@@ -24,6 +24,13 @@ done
 for s in "${root}"/scripts/*.sh "${root}"/tests/unit/*.sh; do
   bash -n "${s}" 2>/dev/null && ok "syntax ok: ${s#"${root}"/}" || bad "syntax error: ${s#"${root}"/}"
 done
+
+# The licence is named the same way everywhere (NOTICE.md promises this).
+head -n 1 "${root}/LICENSE" | grep -q '^MIT License$' && ok "LICENSE is the MIT licence" || bad "LICENSE is not the MIT licence"
+grep -q '^License:[[:space:]]*MIT$' "${root}/packaging/vylo-pip.spec" && ok "spec says MIT" || bad "spec licence differs"
+grep -q 'org.opencontainers.image.licenses="MIT"' "${root}/image/Containerfile" && ok "Containerfile says MIT" || bad "Containerfile licence differs"
+grep -rlq '"License": "MIT"' "${root}/image/config" && ok "metadata files say MIT" || bad "metadata licence differs"
+if grep -rh '"License"' "${root}/image/config" | grep -vq '"MIT"'; then bad "a metadata file names another licence"; else ok "no metadata file names another licence"; fi
 
 # Containerfile must pin an explicit Fedora release, never 'latest'.
 grep -Eq '^ARG BASE_IMAGE=quay\.io/fedora/fedora-bootc:[0-9]+$' "${root}/image/Containerfile" \

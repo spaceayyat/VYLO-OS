@@ -4,7 +4,12 @@
         "Id": "org.vylo.light.desktop",
         "Name": "VYLO Light",
         "License": "MIT",
-        "Authors": [{ "Name": "VYLO contributors" }]
+        "Authors": [
+            {
+                "Name": "VYLO contributors"
+            }
+        ],
+        "Description": "The VYLO OS light look for Plasma"
     },
     "X-Plasma-APIVersion": "2"
 }

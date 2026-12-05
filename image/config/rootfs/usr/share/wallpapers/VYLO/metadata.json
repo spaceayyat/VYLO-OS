@@ -3,6 +3,11 @@
         "Id": "VYLO",
         "Name": "VYLO",
         "License": "MIT",
-        "Authors": [{ "Name": "VYLO contributors" }]
+        "Authors": [
+            {
+                "Name": "VYLO contributors"
+            }
+        ],
+        "Description": "Space pictures for the VYLO OS accent colours"
     }
 }

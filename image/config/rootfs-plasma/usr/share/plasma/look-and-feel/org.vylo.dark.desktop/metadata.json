@@ -4,7 +4,12 @@
         "Id": "org.vylo.dark.desktop",
         "Name": "VYLO Dark",
         "License": "MIT",
-        "Authors": [{ "Name": "VYLO contributors" }]
+        "Authors": [
+            {
+                "Name": "VYLO contributors"
+            }
+        ],
+        "Description": "The VYLO OS dark look for Plasma"
     },
     "X-Plasma-APIVersion": "2"
 }

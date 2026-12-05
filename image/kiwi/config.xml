@@ -20,7 +20,7 @@
   <description type="system">
     <author>VYLO contributors</author>
     <contact>noreply@example.invalid</contact>
-    <specification>VYLO: Fedora-based workstation (live and installable)</specification>
+    <specification>VYLO OS: a Fedora-based Linux with its own Qt/QML desktop; live and installable, in VYLO, GNOME and Plasma editions</specification>
   </description>
 
   <profiles>

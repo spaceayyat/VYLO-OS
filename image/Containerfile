@@ -13,8 +13,9 @@ FROM ${BASE_IMAGE}
 
 # Standard OCI metadata. Values are descriptive only; no secrets belong here.
 LABEL org.opencontainers.image.title="VYLO OS" \
-      org.opencontainers.image.description="Fedora-based bootc image (Phase 0 foundation, not yet bootable-verified)" \
+      org.opencontainers.image.description="VYLO OS: a Fedora-based Linux with its own desktop (this bootc file is an early foundation; the ISOs are built with KIWI)" \
       org.opencontainers.image.licenses="MIT" \
+      org.opencontainers.image.source="https://github.com/spaceayyat/VYLO-OS" \
       org.opencontainers.image.vendor="VYLO OS contributors"
 
 # Phase 0 intentionally installs no packages and ships no desktop.

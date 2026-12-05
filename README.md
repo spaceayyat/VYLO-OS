@@ -7,12 +7,15 @@
 
 <p align="center"><b>Make Space Yours.</b></p>
 
-VYLO is a Linux system built on Fedora, with its own desktop written in Qt and
-QML: a clean top bar with a notch, a floating dock, a launcher that also does
-sums and changes settings, a themed terminal, and an app store that installs
-everything you tick in one go, Steam and Spotify included. Everything that goes
-into it is in this repository, so you can read it, change it and build your own
-ISO.
+**VYLO OS is a Linux system built on Fedora, with a desktop of its own.** The
+desktop is written in Qt and QML and is made to be rearranged: choose the
+corners, the dock, the clock colour and the accent, and it all follows. It has a
+top bar with a notch, a floating dock, a launcher that answers sums and changes
+settings, a terminal in the same colours, and a page where you tick the apps you
+want, Steam and Spotify among them, and install them all at once.
+
+Everything is in this repository, so you can read it, change it, and build your
+own ISO.
 
 **It is early.** It runs in virtual machines. It has not been tried on real
 hardware, so don't put it on a computer you rely on yet.
@@ -232,8 +235,13 @@ the live ISO. See [security](docs/security.md).
 | `assets/brand` | Logo files |
 | `scripts/`, `tests/` | Building and testing |
 
-## License
+## Licence
 
-[MIT](LICENSE) for the files in this repository, except the
-[cosmos wallpapers](assets/wallpapers/README.md).  Software inside the ISOs keeps
-its own licences. VYLO is not affiliated with or endorsed by the Fedora Project.
+The files in this repository are under the [MIT licence](LICENSE), with three
+exceptions that [NOTICE](NOTICE.md) explains: the cosmos wallpapers (their
+licence is not known yet), the Fedora and other trademarks, and the software
+that ends up inside an ISO or is installed by "Get apps", which keeps its own
+licence. VYLO is not affiliated with or endorsed by the Fedora Project, Valve,
+Spotify or any other company named here.
+
+More documents are listed in the [documentation index](docs/index.md).
