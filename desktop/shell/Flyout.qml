@@ -23,6 +23,11 @@ Window {
 
     function run(command) { Shell.closeAll(); Sys.launch(command) }
 
+    // 0 to 1 each time the panel opens; the tiles and the panel follow it.
+    property real intro: 0
+    NumberAnimation { id: introAnim; target: win; property: "intro"; from: 0; to: 1; duration: th.medium * 1.4; easing.type: Easing.OutCubic }
+    onVisibleChanged: if (visible) { intro = 0; introAnim.restart() } else introAnim.stop()
+
     // A switch with a name. Hardware that is missing says so and cannot be pressed.
     component Tile: Rectangle {
         id: tile
@@ -34,7 +39,13 @@ Window {
         width: (parent.width - parent.spacing) / 2; height: 50; radius: th.radiusSmall + 4
         color: available && active ? th.accent : tileArea.containsMouse && available ? th.hover : th.cardAlt
         border.width: 1; border.color: th.border
-        opacity: available ? 1 : 0.55
+        // Tiles come in one after another when the panel opens.
+        readonly property real stage: Math.max(0, Math.min(1, win.intro * 2.2 - Positioner.index * 0.18))
+        opacity: (available ? 1 : 0.55) * stage
+        scale: tileArea.pressed && available ? th.pressed : 1
+        transform: Translate { y: (1 - tile.stage) * th.rise }
+        Behavior on color { ColorAnimation { duration: th.fast } }
+        Behavior on scale { NumberAnimation { duration: th.fast; easing.type: Easing.OutCubic } }
         Rectangle {
             x: 10; width: 28; height: 28; radius: th.radiusSmall - 2 > 1 ? th.radiusSmall - 2 : 2; color: th.iconTile
             anchors.verticalCenter: parent.verticalCenter
@@ -62,6 +73,9 @@ Window {
         width: 32; height: 32; radius: 16
         color: roundArea.containsMouse ? th.hover : th.iconTile
         border.width: 1; border.color: th.border
+        scale: roundArea.pressed ? th.pressed : (roundArea.containsMouse ? 1.08 : 1)
+        Behavior on color { ColorAnimation { duration: th.fast } }
+        Behavior on scale { NumberAnimation { duration: th.fast; easing.type: Easing.OutCubic } }
         Icon { anchors.centerIn: parent; name: round.icon; size: 16 }
         MouseArea { id: roundArea; anchors.fill: parent; hoverEnabled: true; onClicked: round.clicked() }
     }
@@ -70,6 +84,8 @@ Window {
         theme: th
         anchors.fill: parent
         color: th.popup
+        transformOrigin: Item.TopRight
+        scale: 0.96 + 0.04 * win.intro
 
         Column {
             id: top

@@ -11,6 +11,16 @@ Rectangle {
     color: theme.card
     border.width: 1
     border.color: theme.border
+    Behavior on color { ColorAnimation { duration: card.theme.slide } }
+    Behavior on border.color { ColorAnimation { duration: card.theme.slide } }
+    // Cards fade in and rise a little the first time they show.
+    property bool settled: false
+    opacity: settled ? 1 : 0
+    property real lift: settled ? 0 : theme.rise
+    Behavior on lift { NumberAnimation { duration: card.theme.medium; easing.type: Easing.OutCubic } }
+    transform: Translate { y: card.lift }
+    Behavior on opacity { NumberAnimation { duration: card.theme.medium; easing.type: Easing.OutCubic } }
+    Component.onCompleted: settled = true
 
     // A thin highlight along the top edge, as light would catch glass.
     Rectangle {

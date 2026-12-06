@@ -18,14 +18,16 @@ Item {
         color: root.checked ? root.theme.accent : root.theme.track
         border.width: root.activeFocus ? 2 : 1
         border.color: root.activeFocus ? root.theme.cyan : root.theme.border
-        Behavior on color { ColorAnimation { duration: root.theme.fast } }
+        Behavior on color { ColorAnimation { duration: root.theme.slide } }
+        Behavior on border.color { ColorAnimation { duration: root.theme.fast } }
         Rectangle {
-            width: 18; height: 18; radius: 9
+            width: press.pressed ? 22 : 18; height: 18; radius: 9
             anchors.verticalCenter: parent.verticalCenter
             x: root.checked ? parent.width - width - 4 : 4
             color: "#ffffff"
-            Behavior on x { NumberAnimation { duration: root.theme.fast; easing.type: Easing.OutCubic } }
+            Behavior on x { NumberAnimation { duration: root.theme.slide; easing.type: Easing.OutBack; easing.overshoot: root.theme.overshoot } }
+            Behavior on width { NumberAnimation { duration: root.theme.fast; easing.type: Easing.OutCubic } }
         }
     }
-    MouseArea { anchors.fill: parent; onClicked: root.flip() }
+    MouseArea { id: press; anchors.fill: parent; onClicked: root.flip() }
 }

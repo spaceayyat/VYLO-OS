@@ -49,6 +49,10 @@ ApplicationWindow {
         radius: th.radiusSmall
         color: actionArea.containsMouse || activeFocus ? th.hover : th.cardAlt
         border.width: 1; border.color: activeFocus ? th.accent : th.border
+        scale: actionArea.pressed ? 0.985 : 1
+        Behavior on color { ColorAnimation { duration: th.fast } }
+        Behavior on border.color { ColorAnimation { duration: th.fast } }
+        Behavior on scale { NumberAnimation { duration: th.fast; easing.type: Easing.OutCubic } }
         activeFocusOnTab: true
         Keys.onReturnPressed: clicked()
         Keys.onSpacePressed: clicked()
@@ -68,6 +72,9 @@ ApplicationWindow {
         color: "transparent"
         border.width: current ? 3 : 1
         border.color: current ? th.accent : th.border
+        scale: pictureArea.containsMouse ? 1.03 : 1
+        Behavior on scale { NumberAnimation { duration: th.fast; easing.type: Easing.OutCubic } }
+        Behavior on border.color { ColorAnimation { duration: th.slide } }
         Image {
             id: image
             anchors.fill: parent; anchors.margins: 4
@@ -75,7 +82,7 @@ ApplicationWindow {
             fillMode: Image.PreserveAspectCrop
             asynchronous: true
         }
-        MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: Sys.setPref("wallpaper", picture.key) }
+        MouseArea { id: pictureArea; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: Sys.setPref("wallpaper", picture.key) }
     }
     // A row of choices; the chosen one is filled with the accent colour.
     component Segmented: Rectangle {
@@ -153,8 +160,13 @@ ApplicationWindow {
                     required property int index
                     width: parent.width; height: 36; radius: th.radiusSmall
                     color: win.page === index ? th.accent : (area.containsMouse ? th.hover : "transparent")
+                    Behavior on color { ColorAnimation { duration: th.fast } }
+                    scale: area.pressed ? th.pressed : 1
+                    Behavior on scale { NumberAnimation { duration: th.fast; easing.type: Easing.OutCubic } }
                     Text {
-                        x: 12; anchors.verticalCenter: parent.verticalCenter
+                        x: 12 + (area.containsMouse && win.page !== index ? 3 : 0)
+                        Behavior on x { NumberAnimation { duration: th.fast; easing.type: Easing.OutCubic } }
+                        anchors.verticalCenter: parent.verticalCenter
                         text: parent.modelData
                         font.family: th.fontUi; font.pixelSize: th.textBody
                         color: win.page === parent.index ? th.accentText : th.text
@@ -166,10 +178,20 @@ ApplicationWindow {
     }
 
     StackLayout {
+        id: stack
         anchors.left: side.right; anchors.right: parent.right
         anchors.top: parent.top; anchors.bottom: parent.bottom
         anchors.margins: 26
         currentIndex: win.page
+        // A page fades in and settles up each time you switch.
+        property real lift: 0
+        transform: Translate { y: stack.lift }
+        Connections { target: win; function onPageChanged() { pageAnim.restart() } }
+        ParallelAnimation {
+            id: pageAnim
+            NumberAnimation { target: stack; property: "opacity"; from: 0; to: 1; duration: th.medium; easing.type: Easing.OutCubic }
+            NumberAnimation { target: stack; property: "lift"; from: th.rise * 1.6; to: 0; duration: th.medium; easing.type: Easing.OutCubic }
+        }
 
         // ---- Appearance ---------------------------------------------------
         Flickable {
@@ -203,7 +225,11 @@ ApplicationWindow {
                         color: th.accents[modelData][th.dark ? "d" : "l"]
                         border.width: Sys.prefs.accent === modelData ? 3 : 0
                         border.color: th.text
-                        MouseArea { anchors.fill: parent; onClicked: Sys.setPref("accent", parent.modelData) }
+                        scale: swatchArea.pressed ? 0.9 : (swatchArea.containsMouse ? 1.14 : 1)
+                        Behavior on scale { NumberAnimation { duration: th.fast; easing.type: Easing.OutBack; easing.overshoot: th.overshoot } }
+                        Behavior on border.width { NumberAnimation { duration: th.fast } }
+                        Behavior on color { ColorAnimation { duration: th.slide } }
+                        MouseArea { id: swatchArea; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: Sys.setPref("accent", parent.modelData) }
                     }
                 }
             }

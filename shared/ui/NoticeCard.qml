@@ -14,8 +14,23 @@ Rectangle {
     border.width: 1
     border.color: notice.critical ? "#ff6f7d" : theme.border
 
-    MouseArea { anchors.fill: parent; onClicked: card.clicked() }
-    Rectangle { x: 10; y: 12; width: 3; height: parent.height - 24; radius: 2; color: card.theme.accent }
+    // Slides in from the right and fades up; the accent bar grows.
+    property bool settled: false
+    property real glide: settled ? 0 : theme.rise * 4
+    opacity: settled ? 1 : 0
+    scale: cardArea.pressed ? theme.pressed : 1
+    Behavior on opacity { NumberAnimation { duration: card.theme.medium; easing.type: Easing.OutCubic } }
+    Behavior on glide { NumberAnimation { duration: card.theme.medium; easing.type: Easing.OutCubic } }
+    Behavior on scale { NumberAnimation { duration: card.theme.fast; easing.type: Easing.OutCubic } }
+    transform: Translate { x: card.glide }
+    Component.onCompleted: settled = true
+
+    MouseArea { id: cardArea; anchors.fill: parent; onClicked: card.clicked() }
+    Rectangle {
+        x: 10; y: 12; width: 3; radius: 2; color: card.theme.accent
+        height: card.settled ? card.height - 24 : 0
+        Behavior on height { NumberAnimation { duration: card.theme.slow; easing.type: Easing.OutCubic } }
+    }
     Column {
         id: text
         x: 22; y: 11
@@ -45,6 +60,7 @@ Rectangle {
         anchors.right: parent.right; anchors.rightMargin: 8; y: 8
         width: 22; height: 22; radius: 11
         color: closeArea.containsMouse ? card.theme.hover : "transparent"
+        Behavior on color { ColorAnimation { duration: card.theme.fast } }
         Text { anchors.centerIn: parent; text: "×"; font.pixelSize: 15; color: card.theme.textMuted }
         MouseArea { id: closeArea; anchors.fill: parent; hoverEnabled: true; onClicked: card.dismissed() }
     }

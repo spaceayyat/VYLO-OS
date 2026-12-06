@@ -26,7 +26,9 @@ Window {
         radius: th.radiusSmall
         anchors.verticalCenter: parent ? parent.verticalCenter : undefined
         color: active ? th.accentSoft : (area.containsMouse ? th.hover : "transparent")
+        scale: area.pressed ? th.pressed : 1
         Behavior on color { ColorAnimation { duration: th.fast } }
+        Behavior on scale { NumberAnimation { duration: th.fast; easing.type: Easing.OutCubic } }
         Row { id: inner; anchors.centerIn: parent; spacing: 10 }
         MouseArea { id: area; anchors.fill: parent; hoverEnabled: true; onClicked: btn.clicked() }
     }
@@ -38,6 +40,11 @@ Window {
     }
 
     Rectangle { anchors.bottom: parent.bottom; width: parent.width; height: 1; color: Qt.alpha(th.border, 0.5) }
+
+    // The notch drops in from above the screen once, when the desktop starts.
+    property real drop: th.reducedMotion ? 0 : -th.barHeight
+    Component.onCompleted: drop = 0
+    Behavior on drop { NumberAnimation { duration: th.slow; easing.type: Easing.OutCubic } }
 
     Row {
         anchors.left: parent.left
@@ -76,13 +83,17 @@ Window {
         id: notch
         visible: Sys.prefs.notch !== false
         anchors.horizontalCenter: parent.horizontalCenter
-        y: -16
+        readonly property bool wide: notchArea.containsMouse || Shell.notchOpen
+        y: -16 + win.drop
         height: 16 + 34
-        width: notchArea.containsMouse || Shell.notchOpen ? 260 : 190
+        width: wide ? 260 : 190
         radius: 16
         color: th.dark ? "#04050c" : "#12141f"
-        border.width: 1; border.color: Qt.alpha(th.accent, 0.35)
-        Behavior on width { NumberAnimation { duration: th.slide; easing.type: Easing.OutCubic } }
+        border.width: 1; border.color: Qt.alpha(th.accent, wide ? 0.7 : 0.35)
+        scale: notchArea.pressed ? th.pressed : 1
+        Behavior on width { NumberAnimation { duration: th.medium; easing.type: Easing.OutBack; easing.overshoot: th.overshoot } }
+        Behavior on border.color { ColorAnimation { duration: th.slide } }
+        Behavior on scale { NumberAnimation { duration: th.fast; easing.type: Easing.OutCubic } }
         Row {
             anchors.horizontalCenter: parent.horizontalCenter
             y: 16 + (34 - height) / 2
@@ -91,15 +102,31 @@ Window {
                 text: Qt.formatDateTime(win.now, Sys.prefs.clock24 === false ? "h:mm AP" : "HH:mm")
                 font.family: th.fontHead; font.pixelSize: 15; font.weight: Font.DemiBold
                 color: Sys.prefs.clockColor === "accent" ? "#ffffff" : th.tone(Sys.prefs.clockColor)
+                Behavior on color { ColorAnimation { duration: th.medium } }
             }
             Rectangle {
+                id: statusDot
                 visible: Sys.prefs.nightLight === true || Sys.prefs.keepAwake === true
                 width: 6; height: 6; radius: 3; color: th.accent
                 anchors.verticalCenter: parent.verticalCenter
+                // A slow breathing glow while night light or keep awake is on.
+                SequentialAnimation on opacity {
+                    running: statusDot.visible && !th.reducedMotion
+                    loops: Animation.Infinite
+                    NumberAnimation { from: 1; to: 0.35; duration: 1400; easing.type: Easing.InOutSine }
+                    NumberAnimation { from: 0.35; to: 1; duration: 1400; easing.type: Easing.InOutSine }
+                }
             }
-            Icon { visible: notchArea.containsMouse || Shell.notchOpen; name: "settings"; size: 14; anchors.verticalCenter: parent.verticalCenter }
+            Icon {
+                visible: notch.wide || opacity > 0.01
+                opacity: notch.wide ? 1 : 0
+                Behavior on opacity { NumberAnimation { duration: th.slide } }
+                name: "settings"; size: 14; anchors.verticalCenter: parent.verticalCenter
+            }
             Text {
-                visible: notchArea.containsMouse || Shell.notchOpen
+                visible: notch.wide || opacity > 0.01
+                opacity: notch.wide ? 1 : 0
+                Behavior on opacity { NumberAnimation { duration: th.slide } }
                 text: "Controls"
                 font.family: th.fontUi; font.pixelSize: 12; color: "#b9bdd6"
                 anchors.verticalCenter: parent.verticalCenter
@@ -116,6 +143,9 @@ Window {
         radius: Math.min(14, th.radius)
         color: searchArea.containsMouse ? th.hover : Qt.alpha(th.cardAlt, 0.55)
         border.width: 0
+        scale: searchArea.pressed ? th.pressed : 1
+        Behavior on color { ColorAnimation { duration: th.fast } }
+        Behavior on scale { NumberAnimation { duration: th.fast; easing.type: Easing.OutCubic } }
         Row {
             anchors.verticalCenter: parent.verticalCenter
             x: 12; spacing: 9

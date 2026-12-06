@@ -86,4 +86,10 @@ QtObject {
     // ---- motion (milliseconds; zero when reduced) ------------------------------------
     readonly property int fast: reducedMotion ? 0 : 130
     readonly property int slide: reducedMotion ? 0 : 230
+    readonly property int medium: reducedMotion ? 0 : 340
+    readonly property int slow: reducedMotion ? 0 : 620
+    // How far things move when they appear, and how much a pressed control sinks.
+    readonly property int rise: reducedMotion ? 0 : 10
+    readonly property real pressed: reducedMotion ? 1 : 0.96
+    readonly property real overshoot: 1.3   // Easing.OutBack strength
 }

@@ -33,8 +33,8 @@ Window {
 
         SequentialAnimation {
             id: hop
-            NumberAnimation { target: body; property: "y"; to: 0; duration: 170; easing.type: Easing.OutQuad }
-            NumberAnimation { target: body; property: "y"; to: 8; duration: 260; easing.type: Easing.OutBounce }
+            NumberAnimation { target: body; property: "y"; to: 0; duration: th.reducedMotion ? 0 : 170; easing.type: Easing.OutQuad }
+            NumberAnimation { target: body; property: "y"; to: 8; duration: th.reducedMotion ? 0 : 260; easing.type: Easing.OutBounce }
         }
     }
 

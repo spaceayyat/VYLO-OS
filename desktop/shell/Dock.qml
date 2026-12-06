@@ -62,15 +62,28 @@ Window {
         signal secondary()
         width: th.dockIcon + 8
         height: th.dockIcon + 8
+        // Icons pop in when they first appear (a new window, a pin).
+        property bool settled: false
+        opacity: settled ? 1 : 0
+        Behavior on opacity { NumberAnimation { duration: th.medium } }
+        Component.onCompleted: settled = true
+        // A short hop tells you the click launched something.
+        property real hop: 0
+        function bounce() { if (!th.reducedMotion) hopAnim.restart() }
+        SequentialAnimation {
+            id: hopAnim
+            NumberAnimation { target: btn; property: "hop"; to: -14; duration: 170; easing.type: Easing.OutCubic }
+            NumberAnimation { target: btn; property: "hop"; to: 0; duration: 260; easing.type: Easing.OutBounce }
+        }
         Item {
             id: holder
             width: th.dockIcon
             height: th.dockIcon
             anchors.horizontalCenter: parent.horizontalCenter
-            y: area.containsMouse && !th.reducedMotion ? -3 : 3
-            scale: area.pressed ? 0.92 : (area.containsMouse && !th.reducedMotion ? 1.12 : 1)
-            Behavior on y { NumberAnimation { duration: th.fast; easing.type: Easing.OutCubic } }
-            Behavior on scale { NumberAnimation { duration: th.fast; easing.type: Easing.OutCubic } }
+            y: (area.containsMouse && !th.reducedMotion ? -3 : 3) + btn.hop - (btn.settled ? 0 : th.rise)
+            scale: area.pressed ? 0.92 : (area.containsMouse && !th.reducedMotion ? 1.18 : 1)
+            Behavior on y { enabled: btn.hop === 0; NumberAnimation { duration: th.fast; easing.type: Easing.OutCubic } }
+            Behavior on scale { NumberAnimation { duration: th.fast; easing.type: Easing.OutBack; easing.overshoot: th.overshoot } }
         }
         MouseArea {
             id: area
@@ -105,6 +118,10 @@ Window {
         radius: 11
         color: th.popup
         border.width: 1; border.color: th.border
+        opacity: visible ? 1 : 0
+        scale: visible ? 1 : 0.85
+        Behavior on opacity { NumberAnimation { duration: th.fast } }
+        Behavior on scale { NumberAnimation { duration: th.slide; easing.type: Easing.OutBack; easing.overshoot: th.overshoot } }
         Row {
             id: actions
             anchors.centerIn: parent
@@ -127,6 +144,7 @@ Window {
                     required property var modelData
                     width: caption.width + 16; height: 18; radius: 9
                     color: actionArea.containsMouse ? th.accent : "transparent"
+                    Behavior on color { ColorAnimation { duration: th.fast } }
                     Text {
                         id: caption; anchors.centerIn: parent; text: action.modelData.label
                         font.family: th.fontUi; font.pixelSize: th.textSmall
@@ -152,12 +170,18 @@ Window {
         id: body
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.bottom: parent.bottom
-        anchors.bottomMargin: 8
         width: row.width + 20
         height: th.dockIcon + 18
         radius: th.corners === "sharp" ? th.radius + 2 : th.radius + 6
         color: th.surface
         border.width: 1; border.color: Qt.alpha(th.border, 0.6)
+        // The dock floats up from the bottom edge when the desktop starts.
+        property bool arrived: false
+        anchors.bottomMargin: arrived ? 8 : 8 - th.rise * 4
+        opacity: arrived ? 1 : 0
+        Behavior on anchors.bottomMargin { NumberAnimation { duration: th.slow; easing.type: Easing.OutCubic } }
+        Behavior on opacity { NumberAnimation { duration: th.slow } }
+        Component.onCompleted: arrived = true
 
         Row {
             id: row
@@ -182,8 +206,8 @@ Window {
                     id: item
                     required property var modelData
                     tip: modelData.app.name
-                    onClicked: win.activateEntry(modelData)
-                    onMiddle: Sys.launch(modelData.app.exec)
+                    onClicked: { if (modelData.windows.length === 0) item.bounce(); win.activateEntry(modelData) }
+                    onMiddle: { item.bounce(); Sys.launch(modelData.app.exec) }
                     onSecondary: {
                         win.menuFor = win.menuFor === modelData.app.id ? "" : modelData.app.id
                         menuTimeout.restart()
@@ -197,6 +221,8 @@ Window {
                         anchors.horizontalCenter: parent.horizontalCenter
                         y: th.dockIcon + 2
                         color: front ? th.accent : th.textMuted
+                        Behavior on width { NumberAnimation { duration: th.slide; easing.type: Easing.OutBack; easing.overshoot: th.overshoot } }
+                        Behavior on color { ColorAnimation { duration: th.slide } }
                     }
                 }
             }

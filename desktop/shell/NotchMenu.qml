@@ -33,6 +33,9 @@ Window {
         width: (parent.width - 2 * parent.spacing) / 3; height: 38; radius: th.radiusSmall + 2
         color: active ? th.accent : chipArea.containsMouse ? th.hover : th.cardAlt
         border.width: 1; border.color: th.border
+        scale: chipArea.pressed ? th.pressed : 1
+        Behavior on color { ColorAnimation { duration: th.fast } }
+        Behavior on scale { NumberAnimation { duration: th.fast; easing.type: Easing.OutCubic } }
         Row {
             anchors.centerIn: parent; spacing: 7
             Icon { name: chip.icon; size: 15; anchors.verticalCenter: parent.verticalCenter }
@@ -54,7 +57,10 @@ Window {
         color: th.popup
         border.width: 1; border.color: th.border
         opacity: Shell.notchOpen ? 1 : 0
+        scale: Shell.notchOpen ? 1 : 0.88
+        transformOrigin: Item.Top
         Behavior on opacity { NumberAnimation { duration: th.slide } }
+        Behavior on scale { NumberAnimation { duration: th.medium; easing.type: Easing.OutBack; easing.overshoot: th.overshoot } }
 
         Column {
             id: content
@@ -129,6 +135,9 @@ Window {
                 width: parent.width; height: 38; radius: th.radiusSmall + 2
                 color: searchArea.containsMouse ? th.hover : th.cardAlt
                 border.width: 1; border.color: th.border
+                scale: searchArea.pressed ? th.pressed : 1
+                Behavior on color { ColorAnimation { duration: th.fast } }
+                Behavior on scale { NumberAnimation { duration: th.fast; easing.type: Easing.OutCubic } }
                 Row {
                     anchors.verticalCenter: parent.verticalCenter
                     x: 12; spacing: 9
@@ -158,6 +167,9 @@ Window {
                         width: (parent.width - 4 * parent.spacing) / 5; height: 58; radius: th.radiusSmall + 2
                         color: isArmed ? th.accent : powerArea.containsMouse ? th.hover : th.cardAlt
                         border.width: 1; border.color: th.border
+                        scale: powerArea.pressed ? th.pressed : (isArmed ? 1.06 : 1)
+                        Behavior on color { ColorAnimation { duration: th.fast } }
+                        Behavior on scale { NumberAnimation { duration: th.fast; easing.type: Easing.OutBack; easing.overshoot: th.overshoot } }
                         Column {
                             anchors.centerIn: parent; spacing: 5
                             Icon { name: power.modelData.key; size: 18; anchors.horizontalCenter: parent.horizontalCenter }

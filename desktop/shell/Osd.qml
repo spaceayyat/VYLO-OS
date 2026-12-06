@@ -9,7 +9,8 @@ Window {
     width: 280
     height: 56
     color: "transparent"
-    visible: hide.running
+    // Stays mapped while it fades out.
+    visible: hide.running || pill.opacity > 0.01
 
     Theme { id: th; dark: Sys.theme === "dark"; accentName: Sys.prefs.accent; reducedMotion: Sys.prefs.reducedMotion === true
             corners: Sys.prefs.corners; dockSize: Sys.prefs.dockSize }
@@ -28,10 +29,15 @@ Window {
     }
 
     Rectangle {
+        id: pill
         anchors.fill: parent
         radius: height / 2
         color: th.popup
         border.width: 1; border.color: th.border
+        opacity: hide.running ? 1 : 0
+        scale: hide.running ? 1 : 0.92
+        Behavior on opacity { NumberAnimation { duration: th.slide } }
+        Behavior on scale { NumberAnimation { duration: th.medium; easing.type: Easing.OutBack; easing.overshoot: th.overshoot } }
         Rectangle {
             x: 14; width: 30; height: 30; radius: 9; color: th.iconTile
             anchors.verticalCenter: parent.verticalCenter
@@ -43,6 +49,8 @@ Window {
             Rectangle {
                 width: parent.width * Math.min(100, win.level) / 100; height: parent.height; radius: 3
                 color: win.silent ? th.textMuted : th.accent
+                Behavior on width { NumberAnimation { duration: th.fast; easing.type: Easing.OutCubic } }
+                Behavior on color { ColorAnimation { duration: th.slide } }
             }
         }
         Text {

@@ -86,7 +86,10 @@ Window {
         color: th.popup
         border.width: 1; border.color: th.border
         opacity: Shell.launcherOpen ? 1 : 0
+        scale: Shell.launcherOpen ? 1 : 0.94
+        transformOrigin: Item.Center
         Behavior on opacity { NumberAnimation { duration: th.slide } }
+        Behavior on scale { NumberAnimation { duration: th.medium; easing.type: Easing.OutCubic } }
 
         Text {
             id: hello
@@ -109,7 +112,8 @@ Window {
             selectByMouse: true
             background: Rectangle {
                 radius: height / 2; color: th.cardAlt
-                border.width: search.activeFocus ? 1 : 0; border.color: th.accent
+                border.width: search.activeFocus ? 2 : 0; border.color: th.accent
+                Behavior on border.width { NumberAnimation { duration: th.fast } }
             }
             onTextChanged: grid.currentIndex = 0
             Keys.onEscapePressed: Shell.closeAll()
@@ -138,9 +142,10 @@ Window {
                     color: current ? th.accentSoft : (categoryArea.containsMouse ? th.hover : "transparent")
                     Behavior on color { ColorAnimation { duration: th.fast } }
                     Rectangle {
-                        visible: parent.current
                         x: 0; anchors.verticalCenter: parent.verticalCenter
-                        width: 3; height: 18; radius: 2; color: th.accent
+                        width: 3; radius: 2; color: th.accent
+                        height: parent.current ? 18 : 0
+                        Behavior on height { NumberAnimation { duration: th.slide; easing.type: Easing.OutBack; easing.overshoot: th.overshoot } }
                     }
                     Text {
                         x: 14; anchors.verticalCenter: parent.verticalCenter
@@ -172,6 +177,10 @@ Window {
                 radius: th.radiusSmall + 2
                 color: th.accentSoft
                 border.width: 1; border.color: th.accent
+                opacity: visible ? 1 : 0
+                scale: visible ? 1 : 0.96
+                Behavior on opacity { NumberAnimation { duration: th.slide } }
+                Behavior on scale { NumberAnimation { duration: th.slide; easing.type: Easing.OutBack; easing.overshoot: th.overshoot } }
                 Text {
                     anchors.verticalCenter: parent.verticalCenter
                     x: 14; width: parent.width - 28
@@ -194,6 +203,9 @@ Window {
                         radius: th.radiusSmall
                         color: chipArea.containsMouse ? th.hover : th.cardAlt
                         border.width: 1; border.color: index === 0 && win.shown.length === 0 ? th.accent : th.border
+                        scale: chipArea.pressed ? th.pressed : 1
+                        Behavior on color { ColorAnimation { duration: th.fast } }
+                        Behavior on scale { NumberAnimation { duration: th.fast; easing.type: Easing.OutCubic } }
                         Text {
                             id: chipText
                             anchors.centerIn: parent
@@ -222,12 +234,25 @@ Window {
                 required property var modelData
                 required property int index
                 width: grid.cellWidth; height: grid.cellHeight
+                // Icons arrive in a quick wave, left to right and top to bottom.
+                property bool settled: false
+                opacity: settled ? 1 : 0
+                Behavior on opacity { NumberAnimation { duration: th.medium; easing.type: Easing.OutCubic } }
+                Timer { running: !th.reducedMotion; interval: Math.min(cell.index, 24) * 22; onTriggered: cell.settled = true }
+                Component.onCompleted: if (th.reducedMotion) settled = true
                 Rectangle {
                     anchors.fill: parent; anchors.margins: 3
                     radius: th.radiusSmall + 2
                     color: (cellArea.containsMouse || cell.GridView.isCurrentItem) ? th.hover : "transparent"
+                    Behavior on color { ColorAnimation { duration: th.fast } }
                 }
-                AppIcon { theme: th; app: cell.modelData; size: 44; anchors.horizontalCenter: parent.horizontalCenter; y: 12 }
+                AppIcon {
+                    theme: th; app: cell.modelData; size: 44; anchors.horizontalCenter: parent.horizontalCenter
+                    y: 12 + (cell.settled ? 0 : th.rise)
+                    scale: cellArea.pressed ? 0.9 : (cellArea.containsMouse ? 1.1 : 1)
+                    Behavior on y { NumberAnimation { duration: th.medium; easing.type: Easing.OutCubic } }
+                    Behavior on scale { NumberAnimation { duration: th.fast; easing.type: Easing.OutBack; easing.overshoot: th.overshoot } }
+                }
                 Text {
                     y: 64; x: 6; width: parent.width - 12
                     horizontalAlignment: Text.AlignHCenter
@@ -279,6 +304,9 @@ Window {
                         color: win.armed === modelData ? th.accent
                              : powerArea.containsMouse ? th.hover : th.iconTile
                         border.width: 1; border.color: th.border
+                        scale: powerArea.pressed ? th.pressed : 1
+                        Behavior on color { ColorAnimation { duration: th.fast } }
+                        Behavior on scale { NumberAnimation { duration: th.fast; easing.type: Easing.OutCubic } }
                         Icon { anchors.centerIn: parent; name: parent.modelData; size: 17 }
                         MouseArea {
                             id: powerArea; anchors.fill: parent; hoverEnabled: true

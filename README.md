@@ -43,6 +43,9 @@ Fedora 44, in a headless screen with no sound card or network adapter.
   arrow tab
 - **Looks you can choose:** round, soft or sharp corners, three dock sizes, a
   12 or 24-hour clock, and the colour of the clock
+- **Motion:** menus spring open, tiles and icons arrive in sequence, controls
+  respond when pressed, wallpapers cross-fade; Settings, Appearance, Reduce motion
+  turns all of it off
 - **Themes:** dark or light, five accent colours. The logo and the Orbit hills
   wallpaper change colour with the accent
 

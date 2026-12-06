@@ -64,6 +64,9 @@ Window {
         color: primary ? th.accent : (area.containsMouse ? th.hover : th.cardAlt)
         border.width: activeFocus ? 2 : 1
         border.color: activeFocus ? th.highlight : th.border
+        scale: area.pressed ? th.pressed : 1
+        Behavior on color { ColorAnimation { duration: th.fast } }
+        Behavior on scale { NumberAnimation { duration: th.fast; easing.type: Easing.OutCubic } }
         activeFocusOnTab: true
         Keys.onReturnPressed: clicked()
         Keys.onEnterPressed: clicked()
@@ -81,6 +84,10 @@ Window {
         radius: th.radius
         color: th.popup
         border.width: 1; border.color: th.border
+        opacity: Shell.welcomeOpen ? 1 : 0
+        scale: Shell.welcomeOpen ? 1 : 0.95
+        Behavior on opacity { NumberAnimation { duration: th.medium } }
+        Behavior on scale { NumberAnimation { duration: th.medium; easing.type: Easing.OutCubic } }
         focus: true
         Keys.onEscapePressed: win.finish()
 
@@ -88,6 +95,8 @@ Window {
         Item {
             visible: win.apps
             anchors.fill: parent
+            opacity: win.apps ? 1 : 0
+            Behavior on opacity { NumberAnimation { duration: th.medium } }
             Text {
                 x: 36; y: 28
                 text: "Choose your apps"
@@ -127,12 +136,23 @@ Window {
                         width: (parent.width - 16) / 3; height: 48; radius: th.radiusSmall + 2
                         color: on ? th.accentSoft : (entryArea.containsMouse ? th.hover : th.cardAlt)
                         border.width: on ? 2 : 1; border.color: on ? th.accent : th.border
+                        scale: entryArea.pressed ? 0.97 : 1
+                        Behavior on color { ColorAnimation { duration: th.fast } }
+                        Behavior on border.color { ColorAnimation { duration: th.fast } }
+                        Behavior on scale { NumberAnimation { duration: th.fast; easing.type: Easing.OutCubic } }
                         Rectangle {
                             x: 12; anchors.verticalCenter: parent.verticalCenter
                             width: 20; height: 20; radius: 6
                             color: entry.on ? th.accent : "transparent"
                             border.width: 2; border.color: entry.on ? th.accent : th.textMuted
-                            Text { visible: entry.on; anchors.centerIn: parent; text: "✓"; font.pixelSize: 13; font.weight: Font.Bold; color: th.accentText }
+                            Behavior on color { ColorAnimation { duration: th.fast } }
+                            Text {
+                                anchors.centerIn: parent; text: "✓"; font.pixelSize: 13; font.weight: Font.Bold; color: th.accentText
+                                opacity: entry.on ? 1 : 0
+                                scale: entry.on ? 1 : 0.3
+                                Behavior on opacity { NumberAnimation { duration: th.fast } }
+                                Behavior on scale { NumberAnimation { duration: th.slide; easing.type: Easing.OutBack; easing.overshoot: 2 } }
+                            }
                         }
                         Column {
                             x: 44; anchors.verticalCenter: parent.verticalCenter
@@ -163,6 +183,8 @@ Window {
 
         Column {
             visible: !win.apps
+            opacity: win.apps ? 0 : 1
+            Behavior on opacity { NumberAnimation { duration: th.medium } }
             x: 40; y: 32
             width: parent.width - 80
             spacing: 14

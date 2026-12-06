@@ -15,9 +15,21 @@ Window {
     Theme { id: th; dark: Sys.theme === "dark"; accentName: Sys.prefs.accent; reducedMotion: Sys.prefs.reducedMotion === true
             corners: Sys.prefs.corners; dockSize: Sys.prefs.dockSize }
 
+    // A new picture fades in over the old one instead of flashing black.
+    property url settled: ""
+    Image {
+        anchors.fill: parent
+        source: win.settled
+        fillMode: Image.PreserveAspectCrop
+        asynchronous: true
+        sourceSize.width: win.width * Screen.devicePixelRatio
+        sourceSize.height: win.height * Screen.devicePixelRatio
+        smooth: true
+    }
     Image {
         anchors.fill: parent
         source: Sys.wallpaperUrl(Sys.prefs.wallpaper, Sys.prefs.accent)
+        onStatusChanged: if (status === Image.Ready) win.settled = source
         fillMode: Image.PreserveAspectCrop
         asynchronous: true
         // In real pixels, so scaled (HiDPI) screens stay sharp.
@@ -25,7 +37,7 @@ Window {
         sourceSize.height: win.height * Screen.devicePixelRatio
         smooth: true
         opacity: status === Image.Ready ? 1 : 0
-        Behavior on opacity { NumberAnimation { duration: th.slide * 2 } }
+        Behavior on opacity { NumberAnimation { duration: th.slow; easing.type: Easing.InOutQuad } }
     }
     MouseArea {
         anchors.fill: parent

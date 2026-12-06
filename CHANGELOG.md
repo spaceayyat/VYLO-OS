@@ -8,6 +8,13 @@ VYLO edition with its own Qt 6 / QML desktop, on the `vylo` branch.
   (Wi-Fi, Bluetooth, do not disturb, theme, volume, brightness), desktop
   right-click menu, volume and brightness popup, Settings (Appearance,
   Wallpaper, Widgets, PIP, Accounts, System, Shortcuts, About).
+- Motion everywhere: the notch drops in and widens with a spring, the notch menu
+  and launcher grow open, quick-panel tiles arrive one after another, launcher
+  icons appear in a wave, the dock floats up and icons hop when they launch an
+  app, notifications slide in, switches stretch while pressed, Settings pages fade
+  in, a new wallpaper fades over the old one, the volume popup fades out. Every
+  duration comes from the theme and is zero with Settings, Appearance, Reduce
+  motion (`tests/unit/test_motion.sh` checks this).
 - Blue by default; the accent colour changes the logo, wallpaper and terminal.
 - Five wallpapers at 2560x1440, enlarged with Real-ESRGAN (originals ~735 px).
 - Accounts: login screen with show-password and user switching, keyboard layout

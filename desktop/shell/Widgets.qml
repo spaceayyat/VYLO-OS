@@ -25,10 +25,15 @@ Window {
         width: 28; height: 28; radius: th.radiusSmall + 2
         color: tabArea.containsMouse ? th.hover : Qt.alpha(th.cardAlt, 0.8)
         border.width: 1; border.color: Qt.alpha(th.border, 0.7)
+        Behavior on color { ColorAnimation { duration: th.fast } }
+        scale: tabArea.pressed ? th.pressed : 1
+        Behavior on scale { NumberAnimation { duration: th.fast; easing.type: Easing.OutCubic } }
         Text {
             anchors.centerIn: parent
-            text: win.folded ? "‹" : "›"
+            text: "›"
             font.family: th.fontUi; font.pixelSize: 18; color: th.text
+            rotation: win.folded ? 180 : 0
+            Behavior on rotation { NumberAnimation { duration: th.medium; easing.type: Easing.OutBack; easing.overshoot: th.overshoot } }
         }
         MouseArea {
             id: tabArea; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor
@@ -37,10 +42,14 @@ Window {
     }
 
     Column {
-        visible: !win.folded
+        visible: !win.folded || opacity > 0.01
         x: 4; y: 42
         width: 312
         spacing: th.gap
+        // Each widget slides in from the right, one after another.
+        opacity: win.folded ? 0 : 1
+        Behavior on opacity { NumberAnimation { duration: th.medium } }
+        transform: Translate { x: win.folded ? th.rise * 3 : 0; Behavior on x { NumberAnimation { duration: th.medium; easing.type: Easing.OutCubic } } }
         ClockWidget { theme: th; width: parent.width; height: 132; visible: Sys.prefs.showClock }
         MonitorWidget { theme: th; width: parent.width; height: 138; visible: Sys.prefs.showMonitor }
         CalendarWidget { theme: th; width: parent.width; height: 270; visible: Sys.prefs.showCalendar }
