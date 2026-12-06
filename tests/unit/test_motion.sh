@@ -13,12 +13,12 @@ for token in fast slide medium slow rise; do
 done
 if grep -Eq "readonly property real pressed: reducedMotion \? 1" "$theme"; then ok "pressed controls do not shrink when motion is reduced"; else no "Theme.pressed ignores reduced motion"; fi
 
-for f in $(grep -l "Theme {" desktop/*/*.qml); do
+while IFS= read -r f; do
     if grep -q "reducedMotion: Sys.prefs.reducedMotion === true" "$f"; then ok "$f passes reducedMotion"; else no "$f does not pass reducedMotion"; fi
-done
+done < <(grep -l "Theme {" desktop/*/*.qml)
 
 # A fixed duration is only allowed on an animation that is switched off by reduced motion.
-for f in $(ls desktop/*/*.qml shared/ui/*.qml); do
+for f in desktop/*/*.qml shared/ui/*.qml; do
     bad=$(grep -nE "duration: [0-9]+" "$f" | grep -vE "reducedMotion" )
     if [ -z "$bad" ]; then ok "$f has no unguarded fixed durations"; continue; fi
     # allow when the enclosing animation has a running/guard line within 3 lines before
