@@ -39,6 +39,23 @@ Window {
         opacity: status === Image.Ready ? 1 : 0
         Behavior on opacity { NumberAnimation { duration: th.slow; easing.type: Easing.InOutQuad } }
     }
+    // The picture is graded by the hour: warm at dawn and dusk, deep at night,
+    // untouched by day. It follows the clock and eases between steps.
+    property real hour: new Date().getHours() + new Date().getMinutes() / 60
+    Timer { interval: 60000; running: true; repeat: true; onTriggered: { var d = new Date(); win.hour = d.getHours() + d.getMinutes() / 60 } }
+    readonly property color grade: {
+        var h = win.hour
+        if (Sys.prefs.dynamicWallpaper === false) return "transparent"
+        if (h >= 5 && h < 8)   return Qt.rgba(1.0, 0.55, 0.25, 0.10)   // dawn
+        if (h >= 8 && h < 17)  return Qt.rgba(1.0, 1.0, 1.0, 0.0)      // day
+        if (h >= 17 && h < 20) return Qt.rgba(1.0, 0.45, 0.3, 0.13)    // dusk
+        return Qt.rgba(0.02, 0.03, 0.14, 0.24)                          // night
+    }
+    Rectangle {
+        anchors.fill: parent
+        color: win.grade
+        Behavior on color { ColorAnimation { duration: th.slow * 3 } }
+    }
     MouseArea {
         anchors.fill: parent
         acceptedButtons: Qt.LeftButton | Qt.RightButton

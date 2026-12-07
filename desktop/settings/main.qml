@@ -209,6 +209,12 @@ ApplicationWindow {
                 onToggled: function (value) { Sys.theme = value ? "dark" : "light" }
             }
             Option {
+                label: "Wallpaper follows the day"
+                hint: "Warmer at dawn and dusk, deeper at night"
+                checked: Sys.prefs.dynamicWallpaper !== false
+                onToggled: function (value) { Sys.setPref("dynamicWallpaper", value) }
+            }
+            Option {
                 label: "Reduce motion"
                 hint: "Turns off fades and hover movement"
                 checked: Sys.prefs.reducedMotion === true

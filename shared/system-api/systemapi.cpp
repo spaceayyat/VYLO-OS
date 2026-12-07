@@ -327,6 +327,7 @@ QVariantMap SystemApi::defaultPrefs()
             {QStringLiteral("clockColor"), QStringLiteral("accent")},
             {QStringLiteral("widgetsFolded"), false},
             {QStringLiteral("notch"), true},
+            {QStringLiteral("dynamicWallpaper"), true},
             {QStringLiteral("pipMode"), QStringLiteral("cheerful")},
             {QStringLiteral("showClock"), true},
             {QStringLiteral("showCalendar"), true},
@@ -381,6 +382,7 @@ QVariant SystemApi::normalizePref(const QString &key, const QVariant &value)
         || key == QLatin1String("welcomeDone") || key == QLatin1String("nightLight")
         || key == QLatin1String("keepAwake") || key == QLatin1String("clock24")
         || key == QLatin1String("widgetsFolded") || key == QLatin1String("notch")
+        || key == QLatin1String("dynamicWallpaper")
         || (key.startsWith(QLatin1String("show")) && defaultPrefs().contains(key))) {
         if (value.typeId() == QMetaType::Bool)
             return value;

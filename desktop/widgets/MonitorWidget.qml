@@ -17,7 +17,9 @@ Card {
             Canvas {
                 id: ring
                 anchors.fill: parent
+                // The ring glides to each new reading.
                 property real shown: dial.value
+                Behavior on shown { NumberAnimation { duration: root.theme.medium; easing.type: Easing.OutCubic } }
                 property color accent: root.theme.accent
                 onShownChanged: requestPaint()
                 onAccentChanged: requestPaint()

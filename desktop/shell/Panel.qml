@@ -76,6 +76,26 @@ Window {
         }
     }
 
+    // The notch shows a change for a moment (volume, plugging in) in place of the time.
+    property string flash: ""
+    Timer { id: flashTimer; interval: 1700; onTriggered: win.flash = "" }
+    function flashNow(text) { win.flash = text; flashTimer.restart() }
+    property int lastVolume: -2
+    Connections {
+        target: Sys
+        function onVolumeChanged() {
+            if (win.lastVolume !== -2 && Sys.volume >= 0)
+                win.flashNow(Sys.muted ? "Muted" : "Volume " + Sys.volume + "%")
+            win.lastVolume = Sys.volume
+        }
+        function onStatsChanged() {
+            if (win.wasCharging !== undefined && win.wasCharging !== Sys.batteryCharging && Sys.batteryPercent >= 0)
+                win.flashNow(Sys.batteryCharging ? "Charging " + Sys.batteryPercent + "%" : "On battery " + Sys.batteryPercent + "%")
+            win.wasCharging = Sys.batteryCharging
+        }
+    }
+    property var wasCharging: undefined
+
     // The notch: a dark tab hanging from the top edge. It shows the time and
     // opens the controls menu; hovering widens it. Turn it off in Settings to get the
     // plain search field back.
@@ -86,7 +106,7 @@ Window {
         readonly property bool wide: notchArea.containsMouse || Shell.notchOpen
         y: -16 + win.drop
         height: 16 + 34
-        width: wide ? 260 : 190
+        width: wide || win.flash !== "" ? 260 : 190
         radius: 16
         color: th.dark ? "#04050c" : "#12141f"
         border.width: 1; border.color: Qt.alpha(th.accent, wide ? 0.7 : 0.35)
@@ -99,9 +119,9 @@ Window {
             y: 16 + (34 - height) / 2
             spacing: 12
             Text {
-                text: Qt.formatDateTime(win.now, Sys.prefs.clock24 === false ? "h:mm AP" : "HH:mm")
+                text: win.flash !== "" ? win.flash : Qt.formatDateTime(win.now, Sys.prefs.clock24 === false ? "h:mm AP" : "HH:mm")
                 font.family: th.fontHead; font.pixelSize: 15; font.weight: Font.DemiBold
-                color: Sys.prefs.clockColor === "accent" ? "#ffffff" : th.tone(Sys.prefs.clockColor)
+                color: win.flash !== "" ? th.accent : (Sys.prefs.clockColor === "accent" ? "#ffffff" : th.tone(Sys.prefs.clockColor))
                 Behavior on color { ColorAnimation { duration: th.medium } }
             }
             Rectangle {

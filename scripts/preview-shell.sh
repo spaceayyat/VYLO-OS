@@ -65,7 +65,7 @@ chmod +x /usr/local/bin/vylo-pip
 shot welcome-live env VYLO_LIVE=1 vylo-shell
 shot welcome vylo-shell
 rm /usr/local/bin/vylo-pip
-printf '[prefs]\nwelcomeDone=true\n' >"${HOME}/.config/vylo/vylo.conf"
+printf '[prefs]\nwelcomeDone=true\ndynamicWallpaper=false\n' >"${HOME}/.config/vylo/vylo.conf"
 shot desktop vylo-shell
 shot launcher env VYLO_PREVIEW=launcher vylo-shell
 shot launcher-quick env VYLO_PREVIEW=launcher VYLO_PREVIEW_QUERY="12*(3+4)/2" vylo-shell
@@ -98,9 +98,9 @@ kill "${terminal}" "${settings}" "${behind}"
 wait
 # The same desktop after choosing another accent colour.
 mkdir -p "${HOME}/.config/vylo"
-printf '[prefs]\naccent=lilac\nwelcomeDone=true\n' >"${HOME}/.config/vylo/vylo.conf"
+printf '[prefs]\naccent=lilac\nwelcomeDone=true\ndynamicWallpaper=false\n' >"${HOME}/.config/vylo/vylo.conf"
 shot lilac vylo-shell
-printf '[prefs]\nwelcomeDone=true\n' >"${HOME}/.config/vylo/vylo.conf"
+printf '[prefs]\nwelcomeDone=true\ndynamicWallpaper=false\n' >"${HOME}/.config/vylo/vylo.conf"
 shot menu env VYLO_PREVIEW=menu vylo-shell
 # The popup a volume key brings up.
 vylo-shell >"${OUT}/osd-behind.log" 2>&1 &
@@ -112,18 +112,18 @@ grim "${OUT}/osd.png"
 kill "${behind}"; wait "${behind}" 2>/dev/null
 # Every colour has its own wallpaper.
 for colour in cyan rose amber; do
-  printf '[prefs]\naccent=%s\nwelcomeDone=true\n' "${colour}" >"${HOME}/.config/vylo/vylo.conf"
+  printf '[prefs]\naccent=%s\nwelcomeDone=true\ndynamicWallpaper=false\n' "${colour}" >"${HOME}/.config/vylo/vylo.conf"
   shot "${colour}" vylo-shell
 done
 # Folded widgets, a rose clock and no notch.
-printf '[prefs]\nwidgetsFolded=true\nclockColor=rose\nnotch=false\nwelcomeDone=true\n' >"${HOME}/.config/vylo/vylo.conf"
+printf '[prefs]\nwidgetsFolded=true\nclockColor=rose\nnotch=false\nwelcomeDone=true\ndynamicWallpaper=false\n' >"${HOME}/.config/vylo/vylo.conf"
 shot look-folded vylo-shell
 # The new looks: sharp corners with a small dock and a 12-hour clock.
-printf '[prefs]\ncorners=sharp\ndockSize=small\nclock24=false\nwelcomeDone=true\n' >"${HOME}/.config/vylo/vylo.conf"
+printf '[prefs]\ncorners=sharp\ndockSize=small\nclock24=false\nwelcomeDone=true\ndynamicWallpaper=false\n' >"${HOME}/.config/vylo/vylo.conf"
 shot look-sharp vylo-shell
 rm "${HOME}/.config/vylo/vylo.conf"
 # The Accounts and System pages of Settings.
-printf '[prefs]\nwelcomeDone=true\n' >"${HOME}/.config/vylo/vylo.conf"
+printf '[prefs]\nwelcomeDone=true\ndynamicWallpaper=false\n' >"${HOME}/.config/vylo/vylo.conf"
 vylo-shell >"${OUT}/pages-behind.log" 2>&1 &
 behind=$!
 sleep 4
@@ -137,7 +137,7 @@ shot wallpaper-page vylo-settings --wallpaper
 kill "${behind}"; wait "${behind}" 2>/dev/null
 rm "${HOME}/.config/vylo/vylo.conf"
 # The themed terminal showing `vylo info`.
-printf '[prefs]\nwelcomeDone=true\n' >"${HOME}/.config/vylo/vylo.conf"
+printf '[prefs]\nwelcomeDone=true\ndynamicWallpaper=false\n' >"${HOME}/.config/vylo/vylo.conf"
 vylo-shell >"${OUT}/terminal-behind.log" 2>&1 &
 behind=$!
 sleep 4

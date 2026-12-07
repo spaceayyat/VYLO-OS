@@ -94,7 +94,9 @@ Window {
         Text {
             id: hello
             x: 22; y: 18
-            text: Sys.userName !== "" ? "Welcome back, " + Sys.userName : "Welcome back"
+            readonly property int hourNow: new Date().getHours()
+            readonly property string part: hourNow < 5 ? "Still up" : hourNow < 12 ? "Good morning" : hourNow < 18 ? "Good afternoon" : "Good evening"
+            text: Sys.userName !== "" ? part + ", " + Sys.userName : part
             font.family: th.fontHead; font.pixelSize: th.textTitle; font.weight: Font.DemiBold
             color: th.text
         }

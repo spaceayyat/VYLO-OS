@@ -43,6 +43,9 @@ Fedora 44, in a headless screen with no sound card or network adapter.
   arrow tab
 - **Looks you can choose:** round, soft or sharp corners, three dock sizes, a
   12 or 24-hour clock, and the colour of the clock
+- **Live:** time-of-day greeting, a clock that ticks, dials that glide, a notch
+  that flashes volume and charging, a wallpaper that warms at dawn and dusk and
+  deepens at night (switch it off in Settings)
 - **Motion:** menus spring open, tiles and icons arrive in sequence, controls
   respond when pressed, wallpapers cross-fade; Settings, Appearance, Reduce motion
   turns all of it off

@@ -15,6 +15,11 @@ VYLO edition with its own Qt 6 / QML desktop, on the `vylo` branch.
   in, a new wallpaper fades over the old one, the volume popup fades out. Every
   duration comes from the theme and is zero with Settings, Appearance, Reduce
   motion (`tests/unit/test_motion.sh` checks this).
+- Live touches: the launcher greets by time of day, the clock widget ticks a
+  seconds line and breathing colon, system dials glide to new readings, the notch
+  shows volume and charging changes for a moment, and the wallpaper is graded by
+  the hour (Settings, Appearance, "Wallpaper follows the day"; the preview
+  screenshots switch it off so they stay comparable).
 - Blue by default; the accent colour changes the logo, wallpaper and terminal.
 - Five wallpapers at 2560x1440, enlarged with Real-ESRGAN (originals ~735 px).
 - Accounts: login screen with show-password and user switching, keyboard layout
